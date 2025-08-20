@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Card Generator</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 40px;
+      margin: 0;
+      padding: 40px;
+      background: linear-gradient(135deg, #a8edea, #fed6e3);
+    }
+
+   .form-box {
+        width: 340px;
+        background: white;
+        border-radius: 20px;
+        padding: 25px 28px; 
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        transition: transform 0.3s, box-shadow 0.3s;
+        box-sizing: border-box;
+    }
+
+    .form-box:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    label {
+      font-weight: 600;
+      color: #444;
+      display: block;
+      margin-top: 10px;
+    }
+
+    input[type="text"], textarea, input[type="color"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      margin-top: 6px;
+      margin-bottom: 14px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      outline: none;
+      transition: 0.3s;
+      font-size: 15px;
+      background: #fdfdfd;
+    }
+
+    input[type="text"]:focus, textarea:focus {
+      border-color: #7bc96f;
+      box-shadow: 0 0 8px rgba(123,201,111,0.4);
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: none;
+    }
+
+    input[type="color"] {
+      height: 45px;
+      cursor: pointer;
+      padding: 0;
+      border: 2px solid #ddd;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #66bb6a, #43a047);
+      border: none;
+      color: white;
+      font-weight: bold;
+      font-size: 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #57a65a, #2e7d32);
+      transform: scale(1.02);
+    }
+
+    .preview {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 12px;
+      background: #fafafa;
+      border: 1px solid #eee;
+      font-size: 14px;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .preview h3 {
+      margin-top: 0;
+      font-size: 16px;
+      color: #555;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .card-container {
+      width: 340px;
+      display: none;
+      text-align: center;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .card {
+      margin-top: 15px;
+      padding: 25px;
+      border: 3px solid #ccc;
+      border-radius: 18px;
+      background: white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card h3 {
+      margin: 0;
+      color: #333;
+      font-size: 20px;
+    }
+
+    .card p {
+      color: #555;
+      margin: 8px 0;
+    }
+
+    .like-btn {
+      border: none;
+      padding: 10px 16px;
+      cursor: pointer;
+      border-radius: 25px;
+      margin-top: 12px;
+      background: #f4f4f4;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .like-btn:hover {
+      background: #e0e0e0;
+    }
+
+    .liked {
+      background-color: #e53935;
+      color: white;
+    }
+
+    #likeCount {
+      display: block;
+      margin-top: 6px;
+      font-size: 14px;
+      color: #444;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-box">
+    <h2>Create Your Profile</h2>
+    <label>Name:</label>
+    <input type="text" id="nameInput">
+
+    <label>Year Level:</label>
+    <input type="text" id="courseInput">
+
+    <label>Bio:</label>
+    <textarea id="bioInput"></textarea>
+
+    <label>Favorite Color:</label>
+    <input type="color" id="colorInput">
+
+    <button id="generateBtn">Generate Profile Card</button>
+
+    <div class="preview">
+      <h3>Real-time Preview</h3>
+      <p><b>Name:</b> <span id="livePreview"></span></p>
+      <p><b>Year Level:</b> <span id="livePreviewCourse"></span></p>
+    </div>
+  </div>
+
+  <div class="card-container" id="cardContainer">
+    <h2 id="cardTitle">Your Profile Card</h2>
+    <div class="card" id="profileCard">
+      <h3 id="displayName"></h3>
+      <p id="displayCourse"></p>
+      <p id="displayBio"></p>
+      <button id="likeBtn" class="like-btn">❤️ Like</button>
+      <span id="likeCount">0</span>
+    </div>
+  </div>
+
+<script>
+  const generateBtn = document.getElementById('generateBtn');
+  const cardContainer = document.getElementById('cardContainer');
+  const profileCard = document.getElementById('profileCard');
+  const displayName = document.getElementById('displayName');
+  const displayCourse = document.getElementById('displayCourse');
+  const displayBio = document.getElementById('displayBio');
+
+  const nameInput = document.getElementById('nameInput');
+  const courseInput = document.getElementById('courseInput');
+  const bioInput = document.getElementById('bioInput');
+  const colorInput = document.getElementById('colorInput');
+  const livePreview = document.getElementById('livePreview');
+  const livePreviewCourse = document.getElementById('livePreviewCourse');
+
+  const likeBtn = document.getElementById('likeBtn');
+  const likeCount = document.getElementById('likeCount');
+  let liked = false;
+
+  nameInput.addEventListener('input', function() {
+    livePreview.textContent = nameInput.value;
+  });
+
+  courseInput.addEventListener('input', function() {
+    livePreviewCourse.textContent = courseInput.value;
+  });
+
+  generateBtn.addEventListener('click', function() {
+    displayName.textContent = nameInput.value;
+    displayCourse.textContent = courseInput.value;
+    displayBio.textContent = bioInput.value;
+
+    cardContainer.style.display = 'block'; 
+    profileCard.style.borderColor = colorInput.value; 
+  });
+
+  likeBtn.addEventListener('click', function() {
+    liked = !liked;
+    likeCount.textContent = liked ? "1 like" : "0 like";
+    likeBtn.classList.toggle('liked', liked);
+  });
+
+  profileCard.addEventListener('mouseover', function() {
+    this.style.transform = 'scale(1.05)';
+    this.style.transition = 'transform 0.3s ease, box-shadow 0.3s ease';
+    this.style.boxShadow = '0 12px 25px rgba(0,0,0,0.2)';
+  });
+
+  profileCard.addEventListener('mouseout', function() {
+    this.style.transform = 'scale(1)';
+    this.style.boxShadow = '0 8px 20px rgba(0,0,0,0.15)';
+  });
+</script>
+
+</body>
+</html>
